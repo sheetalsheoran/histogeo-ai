@@ -1,94 +1,453 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="width=device-width, initial-scale=1">
-<title>HISTOGEO AI-version 2</title>
+<meta name="theme-color" content="#142f45">
+<title>HISTOGEO AI - Version 2</title>
+
 <style>
-:root{--navy:#142f45;--blue:#245875;--ink:#1c2933;--muted:#61717d;--paper:#f4f7f9;--line:#dce4e9;--white:#fff;--gold:#e2b45c}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
-header{background:linear-gradient(135deg,#142f45,#285d79);color:white;padding:25px 18px 22px}
-.wrap{max-width:980px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:800;letter-spacing:2px;font-size:21px}.tag{font-size:11px;border:1px solid #8fb0c2;border-radius:30px;padding:5px 9px;color:#e7f2f8}
-h1{font-size:29px;line-height:1.15;margin:22px 0 8px}header p{margin:0;color:#d9e7ef;font-size:14px}
-.searchbox{margin-top:20px;display:flex;gap:8px}.searchbox input{flex:1;min-width:0;border:0;border-radius:10px;padding:14px;font-size:15px}.searchbox button,.btn{border:0;border-radius:10px;background:var(--gold);color:#202a30;padding:12px 15px;font-weight:700}
-main{padding:18px 14px 50px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 17px}.stat,.panel,.event{background:white;border:1px solid var(--line);border-radius:13px;padding:13px}.stat b{display:block;font-size:19px;color:var(--navy)}.stat span{font-size:11px;color:var(--muted)}
-nav{display:flex;gap:8px;overflow-x:auto;padding:2px 0 13px}.tab{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--ink);border-radius:30px;padding:9px 13px;font-size:13px}.tab.active{background:var(--navy);color:white;border-color:var(--navy)}
-h2{font-size:19px;margin:12px 0}.sub{font-size:13px;color:var(--muted);margin-top:-7px}
-.timeline{display:grid;gap:12px}.yearhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.year{font-size:25px;font-weight:800;color:var(--navy)}.period{font-size:11px;color:var(--muted);background:#edf2f5;border-radius:20px;padding:5px 9px}
-.event{padding:15px}.event h3{font-size:16px;margin:0 0 6px}.event p{font-size:13px;color:#485964;margin:7px 0}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}.chip{font-size:10px;padding:4px 8px;border-radius:20px;background:#edf3f7;color:#28536a}.exam{background:#fff5df;color:#78530d}.detail{border-top:1px solid var(--line);margin-top:10px;padding-top:9px;font-size:12px;color:#42525c}.detail summary{font-weight:700;color:var(--blue);cursor:pointer}.detail p{margin:8px 0}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile{background:white;border:1px solid var(--line);border-radius:12px;padding:14px}.tile b{display:block;color:var(--navy);margin-bottom:4px}.tile span{font-size:12px;color:var(--muted)}
-input,select{font:inherit}.filters{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}.filters select{background:white;border:1px solid var(--line);border-radius:9px;padding:9px;max-width:100%}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
-.hidden{display:none!important}.empty{padding:25px;text-align:center;color:var(--muted);background:white;border:1px dashed var(--line);border-radius:12px}
-@media(min-width:700px){h1{font-size:38px}.timeline{grid-template-columns:1fr 1fr}.event{align-self:start}.grid{grid-template-columns:repeat(3,1fr)}}
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:#eef3f7;
+    color:#172b3a;
+    line-height:1.6;
+}
+
+header{
+    background:linear-gradient(135deg,#142f45,#285d79);
+    color:white;
+    padding:28px 16px;
+    text-align:center;
+}
+
+header h1{
+    margin:0;
+    font-size:30px;
+    letter-spacing:2px;
+}
+
+header p{
+    color:#d4e3ed;
+    margin:8px 0;
+}
+
+.version{
+    display:inline-block;
+    border:1px solid #8fb0c2;
+    border-radius:20px;
+    padding:4px 12px;
+    font-size:12px;
+}
+
+.container{
+    max-width:950px;
+    margin:24px auto;
+    padding:0 14px;
+}
+
+.panel{
+    background:white;
+    padding:20px;
+    border-radius:13px;
+    box-shadow:0 3px 12px rgba(0,0,0,.07);
+    margin-bottom:18px;
+}
+
+h2{
+    color:#142f45;
+    margin-top:0;
+    font-size:20px;
+}
+
+label{
+    display:block;
+    margin:15px 0 7px;
+    font-weight:bold;
+    font-size:14px;
+}
+
+input,textarea,select{
+    width:100%;
+    padding:12px;
+    border:1px solid #bdcbd5;
+    border-radius:8px;
+    font-size:15px;
+    background:white;
+    color:#172b3a;
+}
+
+textarea{
+    min-height:125px;
+    resize:vertical;
+}
+
+button{
+    background:#176b87;
+    color:white;
+    border:0;
+    border-radius:8px;
+    padding:12px 17px;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#10536b;
+}
+
+button:disabled{
+    background:#8299a5;
+    cursor:not-allowed;
+}
+
+#askButton,#yearButton{
+    width:100%;
+    margin-top:17px;
+}
+
+.year-controls{
+    display:flex;
+    gap:10px;
+    margin-top:12px;
+}
+
+.year-controls button{
+    flex:1;
+}
+
+#result{
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+    line-height:1.8;
+    font-size:15px;
+}
+
+#status{
+    margin-top:12px;
+    font-size:14px;
+    color:#176b87;
+}
+
+.status-error{
+    color:#b42318!important;
+}
+
+footer{
+    text-align:center;
+    padding:22px;
+    color:#607481;
+    font-size:13px;
+}
+
+@media(max-width:500px){
+    header h1{font-size:25px}
+    .panel{padding:15px}
+}
 </style>
 </head>
+
 <body>
-<header><div class="wrap">
- <div class="top"><div class="brand">HISTOGEO AI</div><div class="tag">PERSONAL KNOWLEDGE ATLAS</div></div>
- <h1>One year. The whole world.</h1>
- <p>History · Geography · Science · Inventions · People · Exam connections</p>
- <div class="searchbox"><input id="search" placeholder="Search a year, person, event or place..." aria-label="Search timeline"><button onclick="render()">Search</button></div>
-</div></header>
-<main class="wrap">
- <section class="stats">
-  <div class="stat"><b id="count">8</b><span>STARTER RECORDS</span></div>
-  <div class="stat"><b>15</b><span>KNOWLEDGE CATEGORIES</span></div>
-  <div class="stat"><b>2026</b><span>END OF COVERAGE</span></div>
- </section>
- <nav>
-  <button class="tab active" data-view="timeline">Year timeline</button>
-  <button class="tab" data-view="categories">Knowledge categories</button>
-  <button class="tab" data-view="guide">How to use</button>
- </nav>
- <section id="timelineView">
-  <div class="yearhead"><h2>Explore the timeline</h2><span class="period">Starter collection</span></div>
-  <p class="sub">These are sample entries to demonstrate the structure. The full historical database will be added period by period.</p>
-  <div class="filters"><select id="periodFilter" onchange="render()"><option value="">All periods</option><option>Ancient</option><option>Medieval</option><option>Modern</option><option>Contemporary</option></select><select id="categoryFilter" onchange="render()"><option value="">All categories</option><option>Indian History</option><option>World History</option><option>Science</option><option>Geography</option><option>Personality</option></select></div>
-  <div id="results" class="timeline"></div>
- </section>
- <section id="categoriesView" class="hidden">
-  <h2>15 connected knowledge categories</h2><p class="sub">Each year can contain entries from any of these areas. Not every category has an event in every year.</p>
-  <div class="grid" id="categoryGrid"></div>
- </section>
- <section id="guideView" class="hidden">
-  <h2>How to use HISTOGEO AI</h2>
-  <div class="panel">
-   <p><b>1. Search:</b> Enter a year, personality, place, invention or event.</p>
-   <p><b>2. Filter:</b> Narrow records by historical period or subject.</p>
-   <p><b>3. Open a record:</b> Select “Read full note” for context, significance, geography and exam facts.</p>
-   <p><b>4. Build connections:</b> Follow related years and places. A historical event's date must not be confused with a multi-year movement or expedition.</p>
-   <p><b>5. Grow the database:</b> We will add verified records in chronological batches, with sources and confidence labels.</p>
-   <hr style="border:0;border-top:1px solid #dce4e9">
-   <b>Important:</b> This first version is a working offline-friendly starter website, not yet a complete encyclopedia or live AI chatbot. Do not treat the sample records as exhaustive. Verify exam facts against reliable sources.
-  </div>
- </section>
+
+<header>
+    <h1>HISTOGEO AI</h1>
+    <p>History | Geography | Science | Inventions | World Knowledge</p>
+    <span class="version">VERSION 2.0</span>
+</header>
+
+<main class="container">
+
+    <section class="panel">
+        <h2>Explore Knowledge with AI</h2>
+
+        <label for="question">Enter your topic or question</label>
+        <textarea id="question"
+        placeholder="Example: Explain the Revolt of 1857 in complete detail..."></textarea>
+
+        <label for="language">Select Language</label>
+        <select id="language">
+            <option value="English">English</option>
+            <option value="Hindi">Hindi</option>
+        </select>
+
+        <label for="exam">Select Examination</label>
+        <select id="exam">
+            <option value="General Knowledge">General Knowledge</option>
+            <option value="UPSC">UPSC</option>
+            <option value="SSC">SSC</option>
+            <option value="HPSC">HPSC</option>
+        </select>
+
+        <label for="category">Select Knowledge Category</label>
+        <select id="category">
+            <option>All Categories</option>
+            <option>Indian History</option>
+            <option>World History</option>
+            <option>Indian Geography</option>
+            <option>World Geography</option>
+            <option>Scientists</option>
+            <option>Scientific Discoveries</option>
+            <option>Inventions and Technology</option>
+            <option>Exploration</option>
+            <option>Economy</option>
+            <option>Politics and Constitutions</option>
+            <option>Society and Reform</option>
+            <option>Culture and Literature</option>
+            <option>Environment</option>
+            <option>Important Personalities</option>
+            <option>India-World Relations</option>
+        </select>
+
+        <button id="askButton" onclick="searchAI()">
+            Explore Topic
+        </button>
+
+        <div id="status" role="status"></div>
+    </section>
+
+    <section class="panel">
+        <h2>Historical Year Navigator</h2>
+
+        <label for="year">Enter a historical year</label>
+        <input id="year" type="text"
+        placeholder="Example: 1857 CE or 500 BCE">
+
+        <div class="year-controls">
+            <button onclick="changeYear(-1)">Previous Year</button>
+            <button onclick="changeYear(1)">Next Year</button>
+        </div>
+
+        <button id="yearButton" onclick="exploreYear()">
+            Explore This Year
+        </button>
+    </section>
+
+    <section class="panel">
+        <h2>AI Research Results</h2>
+        <div id="result">
+            Your detailed research and explanation will appear here.
+        </div>
+    </section>
+
 </main>
-<footer>HISTOGEO AI · Version 1.0 · Built for chronological learning · Starter database</footer>
+
+<footer>
+    HISTOGEO AI | VERSION 2.0
+    <br>
+    AI-powered learning for History, Geography, Science and Competitive Exams
+</footer>
+
 <script>
-const records=[
-{year:1857,period:"Modern",category:"Indian History",title:"Revolt of 1857",tags:["India","Revolt","Colonial rule"],summary:"A major uprising against East India Company rule, beginning at Meerut and spreading to several centres in northern and central India.",detail:"Key centres included Meerut, Delhi, Kanpur, Lucknow and Jhansi. Causes included military grievances, annexation policies, economic pressures and social-religious anxieties. The uprising was suppressed, but it led to the end of East India Company rule. Geography connection: locate the centres and trace the routes and regional spread. Exam focus: immediate and long-term causes, leaders, centres and consequences.",exam:"UPSC: causes, nature and consequences. SSC: centres, leaders and year.",related:"1858; 1857–1859"},
-{year:1858,period:"Modern",category:"Indian History",title:"Government of India Act, 1858",tags:["India","Constitutional history","British Crown"],summary:"Transferred the governance of India from the East India Company to the British Crown.",detail:"The Act followed the Revolt of 1857. The Secretary of State for India, assisted by a Council of India, became responsible for Indian affairs in Britain. The Governor-General also served as Viceroy, representing the Crown. Geography connection: understand the extent and administrative geography of British India at the time.",exam:"SSC: year, transfer of power and first Viceroy. UPSC: constitutional development and colonial administration.",related:"1857; 1861"},
-{year:1861,period:"Modern",category:"Indian History",title:"Indian Councils Act, 1861",tags:["India","Constitutional history"],summary:"Introduced changes to legislative councils and enabled limited Indian participation through nomination.",detail:"The Act enlarged the Governor-General's legislative council and restored legislative powers to the Bombay and Madras presidencies. It was an important, limited step in the development of legislative institutions under British rule. Exam focus: compare with the Acts of 1892, 1909 and 1919.",exam:"SSC: features and year. UPSC: evolution of legislative councils.",related:"1858; 1892; 1909"},
-{year:1885,period:"Modern",category:"Indian History",title:"Indian National Congress founded",tags:["India","National movement","Bombay"],summary:"The first session of the Indian National Congress met in Bombay in December 1885, with Womesh Chandra Bonnerjee as president.",detail:"A.O. Hume played a key organising role. The first session was held at Gokuldas Tejpal Sanskrit College. It brought politically active Indians together on an all-India platform. Geography connection: Bombay's position as a major western-coast port and colonial city. Exam focus: first president, place, year and role of A.O. Hume.",exam:"SSC: first session, president and venue. UPSC: early nationalist politics.",related:"1905; 1907; 1919; 1920"},
-{year:1885,period:"Modern",category:"Science",title:"Pasteur's rabies vaccination milestone",tags:["France","Medicine","Louis Pasteur"],summary:"Louis Pasteur's rabies vaccine was used successfully on Joseph Meister in July 1885 after a rabid dog bite.",detail:"Pasteur and his collaborators developed an early rabies vaccine using attenuated infectious material. The treatment of Joseph Meister became a landmark in preventive medicine. Exam focus: Louis Pasteur, rabies and vaccination history. Distinguish this milestone from the later development of modern vaccine technologies.",exam:"SSC/general science: scientist and contribution.",related:"Microbiology; vaccination"},
-{year:1885,period:"Modern",category:"World History",title:"Berlin Conference concluded",tags:["Africa","European imperialism","Berlin"],summary:"The Berlin Conference of 1884–1885 established rules claimed by European powers for colonial claims in Africa.",detail:"The conference concluded in February 1885. It accelerated the diplomatic framework for European imperial expansion, but did not itself draw every African boundary. Geography connection: use historical and present-day maps to study colonial partition and its long-term consequences.",exam:"UPSC: imperialism and African partition. Geography: African regions and colonial boundaries.",related:"1884; 1914"},
-{year:1905,period:"Modern",category:"Science",title:"Einstein's annus mirabilis papers",tags:["Physics","Albert Einstein","Relativity"],summary:"Albert Einstein published four influential papers in 1905, including work on the photoelectric effect, Brownian motion and special relativity.",detail:"The papers transformed modern physics. The photoelectric-effect paper later contributed to Einstein receiving the 1921 Nobel Prize in Physics. Exam focus: Einstein, special relativity, photoelectric effect and Nobel recognition. Do not confuse publication year with Nobel award year.",exam:"General science: scientist, theory and Nobel Prize year.",related:"1921"},
-{year:1905,period:"Modern",category:"Indian History",title:"Partition of Bengal and Swadeshi movement",tags:["India","Bengal","Lord Curzon"],summary:"The partition of Bengal came into effect on 16 October 1905 under Viceroy Lord Curzon and helped trigger the Swadeshi movement.",detail:"The partition divided the Bengal Presidency into two major administrative units. It generated widespread protest, boycott of foreign goods and promotion of indigenous enterprise. It was annulled in 1911. Geography connection: compare the 1905 administrative arrangement with present-day West Bengal, Bangladesh and neighbouring regions.",exam:"SSC: year, Viceroy and Swadeshi. UPSC: nationalism, partition and protest methods.",related:"1905; 1906; 1911"}
-];
-const categories=["Indian History","World History","Indian Geography","World Geography","Scientists","Scientific Discoveries","Inventions & Technology","Exploration","Economy","Politics & Constitutions","Society & Reform","Culture & Literature","Environment","Important Personalities","India–World Relations"];
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function render(){
- const q=document.getElementById('search').value.trim().toLowerCase(),p=document.getElementById('periodFilter').value,c=document.getElementById('categoryFilter').value;
- const rows=records.filter(r=>(!q||[r.year,r.title,r.category,r.summary,r.detail,r.tags.join(" ")].join(" ").toLowerCase().includes(q))&&(!p||r.period===p)&&(!c||r.category===c)).sort((a,b)=>a.year-b.year||a.title.localeCompare(b.title));
- document.getElementById('count').textContent=records.length;
- document.getElementById('results').innerHTML=rows.length?rows.map((r,i)=>`<article class="event"><div class="yearhead"><span class="year">${r.year}</span><span class="period">${r.period}</span></div><div class="chips"><span class="chip">${esc(r.category)}</span>${r.tags.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div><h3>${esc(r.title)}</h3><p>${esc(r.summary)}</p><details class="detail"><summary>Read full note and exam relevance</summary><p>${esc(r.detail)}</p><p><b>Exam relevance:</b> ${esc(r.exam)}</p><p><b>Related years/topics:</b> ${esc(r.related)}</p></details></article>`).join(''):'<div class="empty">No matching records yet. Try another search or remove a filter.</div>';
+
+// CLOUDFLARE WORKER CONNECTION
+const API_URL = "https://histogeo-ai-api.sheetalsheoran41.workers.dev/ask";
+
+
+async function searchAI(){
+
+    const question =
+        document.getElementById("question").value.trim();
+
+    const language =
+        document.getElementById("language").value;
+
+    const exam =
+        document.getElementById("exam").value;
+
+    const category =
+        document.getElementById("category").value;
+
+    const result =
+        document.getElementById("result");
+
+    const status =
+        document.getElementById("status");
+
+    const button =
+        document.getElementById("askButton");
+
+    if(!question){
+        alert("Please enter a topic or question.");
+        return;
+    }
+
+    const fullQuestion = `
+You are HISTOGEO AI, an educational research assistant.
+
+TOPIC: ${question}
+
+CATEGORY: ${category}
+EXAM LEVEL: ${exam}
+LANGUAGE: ${language}
+
+Give a detailed, accurate and well-organised explanation.
+
+Follow these instructions:
+
+1. Begin with a basic introduction.
+2. Explain every important concept from the beginning.
+3. Arrange historical information chronologically.
+4. Include important dates, years and events.
+5. Explain causes, background and consequences.
+6. Include important geographical locations.
+7. Connect Indian and world history wherever relevant.
+8. Explain political, social, economic and cultural impacts.
+9. Include important personalities and contributions.
+10. Include related scientific discoveries and inventions.
+11. Explain connections between different events and years.
+12. Include relevant maps and geographical descriptions in words.
+13. Highlight facts useful for ${exam}.
+14. Add important examination questions and revision points.
+15. Use clear headings and subheadings.
+16. Explain difficult terms in easy language.
+17. Never invent historical dates or facts.
+18. Mention uncertainty where historical evidence is disputed.
+
+Give the complete explanation in ${language}.
+`;
+
+    result.textContent = "";
+    status.className = "";
+    status.textContent = "Researching your topic. Please wait...";
+
+    button.disabled = true;
+    button.textContent = "Researching...";
+
+    try{
+
+        const response = await fetch(API_URL,{
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body:JSON.stringify({
+                question:fullQuestion,
+                language:language
+            })
+        });
+
+        const data = await response.json();
+
+        if(!response.ok){
+            throw new Error(
+                data.error || "Server request failed."
+            );
+        }
+
+        if(!data.answer){
+            throw new Error("The AI returned no answer.");
+        }
+
+        result.textContent = data.answer;
+        status.textContent = "Research completed successfully.";
+
+    }catch(error){
+
+        result.textContent =
+            "Unable to generate your answer.\n\n" +
+            "Error: " + error.message;
+
+        status.className = "status-error";
+        status.textContent =
+            "Request failed. Check the Worker or API configuration.";
+
+    }finally{
+
+        button.disabled = false;
+        button.textContent = "Explore Topic";
+
+    }
 }
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');['timeline','categories','guide'].forEach(v=>document.getElementById(v+'View').classList.toggle('hidden',v!==b.dataset.view));}));
-document.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Enter')render()});
-document.getElementById('categoryGrid').innerHTML=categories.map(c=>`<div class="tile"><b>${esc(c)}</b><span>Connected to the year-wise record wherever relevant.</span></div>`).join('');
-render();
+
+
+// BCE AND CE YEAR NAVIGATOR
+
+function parseYear(value){
+
+    const text = value.trim().toUpperCase();
+
+    const match = text.match(
+        /^(\d+)\s*(BCE|BC|CE|AD)?$/
+    );
+
+    if(!match){
+        return null;
+    }
+
+    const number = parseInt(match[1],10);
+    const era = match[2] || "CE";
+
+    if(number < 1){
+        return null;
+    }
+
+    return (
+        era === "BCE" || era === "BC"
+        ? -number
+        : number
+    );
+}
+
+
+function formatYear(year){
+
+    return year < 0
+        ? Math.abs(year) + " BCE"
+        : year + " CE";
+}
+
+
+function changeYear(direction){
+
+    const input = document.getElementById("year");
+
+    let year = parseYear(input.value);
+
+    if(year === null){
+        year = 2026;
+    }
+
+    year += direction;
+
+    // Historical calendar has no year zero.
+    if(year === 0){
+        year = direction > 0 ? 1 : -1;
+    }
+
+    input.value = formatYear(year);
+}
+
+
+async function exploreYear(){
+
+    const input = document.getElementById("year");
+
+    const year = parseYear(input.value);
+
+    if(year === null){
+        alert(
+            "Enter a valid year, such as 1857 CE or 500 BCE."
+        );
+        return;
+    }
+
+    document.getElementById("question").value =
+        "Prepare a detailed chronological account of important events in " +
+        formatYear(year) +
+        ". Cover Indian history, world history, geography, science, " +
+        "discoveries, inventions, economy, politics, important people, " +
+        "causes, consequences and connections with other years. " +
+        "Distinguish events that happened in this year from longer movements.";
+
+    await searchAI();
+}
+
 </script>
+
 </body>
 </html>
